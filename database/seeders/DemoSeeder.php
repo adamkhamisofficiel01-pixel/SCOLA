@@ -28,7 +28,7 @@ class DemoSeeder extends Seeder
             'password' => 'Prof@12345', 'role' => 'professeur',
         ]));
 
-        // Affectations : chaque prof enseigne deux modules à la 1re classe
+        // Affectations : chaque prof enseigne deux modules à chaque classe
         foreach ($classes as $classe) {
             foreach ($modules as $i => $module) {
                 Enseignement::firstOrCreate([
@@ -39,13 +39,27 @@ class DemoSeeder extends Seeder
             }
         }
 
-        $noms = [['Amrani', 'Yassine'], ['Berrada', 'Salma'], ['Chraibi', 'Omar'], ['Driouch', 'Nadia'], ['El Idrissi', 'Hamza'], ['Fassi', 'Lina']];
-        foreach ($noms as $i => $n) {
-            $etu = User::firstOrCreate(['username' => 'etu'.($i + 1)], [
-                'nom' => $n[0], 'prenom' => $n[1], 'email' => 'etu'.($i + 1).'@scola.test',
-                'password' => 'Etudiant@123', 'role' => 'etudiant',
+        // [nom, prénom, login, email, mot de passe, index de la classe]
+        // 0 = GI (L2 Informatique), 1 = IDSD (L3 Informatique)
+        $etudiants = [
+            ['Hamit',    'Bekit',       'hamit',    'h@gmail.com',       'Hamit@12345',   0],
+            ['Adam',     'Khamis',      'adam',     'adam@gmail.com',    'Adam@12345',    0],
+            ['Marwa',    'Ahattouche',  'marwa',    'mar@gmail.com',     'Marwa@12345',   0],
+            ['Firdaous', 'Elhazta',     'firdaous', 'fer@gmail.com',     'Firdaous@123',  0],
+            ['Kamal',    'Afhim',       'kamal',    'kamal@gmail.com',   'Kamal@12345',   0],
+            ['Adam',     'Elmoussaoui', 'moussaw',  'moussaw@gmail.com', 'Moussaw@12345', 1],
+            ['Issa',     'Uno',         'issa',     'issa@gmail.com',    'Issa@12345',    1],
+            ['You',      'Nouss',       'you',      'you@gmail.com',     'You@12345',     1],
+            ['Mom',      'Mom',         'mom',      'mom@gmail.com',     'Mom@12345',     1],
+            ['Hal',      'Hal',         'hal',      'hal@gmail.com',     'Hal@12345',     1],
+        ];
+
+        foreach ($etudiants as $i => [$nom, $prenom, $login, $email, $mdp, $classeIndex]) {
+            $etu = User::firstOrCreate(['username' => $login], [
+                'nom' => $nom, 'prenom' => $prenom, 'email' => $email,
+                'password' => $mdp, 'role' => 'etudiant',
                 'matricule' => 'E2026'.str_pad($i + 1, 3, '0', STR_PAD_LEFT),
-                'classe_id' => $classes[$i % 2]->id,
+                'classe_id' => $classes[$classeIndex]->id,
             ]);
 
             if ($etu->notes()->exists()) {

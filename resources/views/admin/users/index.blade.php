@@ -19,7 +19,7 @@
         <tr>
             <td><b>{{ $u->nom_complet }}</b></td><td>{{ $u->username }}</td><td>{{ $u->email }}</td>
             <td><span class="badge {{ $u->role === 'admin' ? 'warn' : '' }}">{{ $u->role_label }}</span></td>
-            <td>{{ $u->classe?->nom ?? '—' }}</td>
+            <td>@if($u->isProfesseur()){{ $u->enseignements()->with('classe')->get()->pluck('classe.nom')->unique()->implode(', ') ?: '—' }}@else{{ $u->classe?->nom ?? '—' }}@endif</td>
             <td>@if($u->actif)<span class="badge ok">Actif</span>@else<span class="badge bad">Désactivé</span>@endif</td>
             <td style="white-space:nowrap">
                 <a class="btn sm sec" href="{{ route('admin.users.edit', $u) }}">Modifier</a>

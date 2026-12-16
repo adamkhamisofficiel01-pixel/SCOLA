@@ -36,7 +36,7 @@ Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function
     Route::patch('users/{user}/statut', [Admin\UserController::class, 'toggle'])->name('users.toggle');
     Route::post('users/{user}/lien-reinitialisation', [Admin\UserController::class, 'sendReset'])->name('users.reset');
 
-    Route::resource('classes', Admin\ClasseController::class)->except('show');
+    Route::resource('classes', Admin\ClasseController::class)->except('show')->parameters(['classes' => 'classe']);
     Route::resource('modules', Admin\ModuleController::class)->except('show');
 
     Route::get('enseignements', [Admin\EnseignementController::class, 'index'])->name('enseignements.index');
